@@ -1,0 +1,76 @@
+[gd_scene load_steps=11 format=3 uid="uid://barrkq60p2xyr"]
+
+[ext_resource type="Script" uid="uid://o6lstrx06q4n" path="res://scenes/games/bounce_game/ball/ball.gd" id="1_pq8xr"]
+[ext_resource type="Texture2D" uid="uid://bhxk3knn5uqlg" path="res://resources/textures/smoke/T_smoke_flipbook.png" id="2_1v7n3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq8xr"]
+resource_local_to_scene = true
+transparency = 1
+albedo_color = Color(0.513233, 0.513233, 0.513233, 1)
+metallic = 1.0
+metallic_specular = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_mq6gc"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_larsn"]
+radius = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pevux"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_1v7n3")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 8
+particles_anim_loop = true
+
+[sub_resource type="Gradient" id="Gradient_6l7ev"]
+offsets = PackedFloat32Array(0, 0.157447, 0.310638, 1)
+colors = PackedColorArray(0.200499, 0.000106405, 0.248763, 1, 0.30103, 0.000313452, 0.386307, 1, 0.642425, 0.00255228, 0.882361, 1, 0.885059, 0.922703, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hq8ov"]
+gradient = SubResource("Gradient_6l7ev")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s566t"]
+particle_flag_rotate_y = true
+emission_shape_scale = Vector3(0, 1, 0)
+emission_shape = 1
+emission_sphere_radius = 0.13
+spread = 0.0
+angular_velocity_min = -54.0
+angular_velocity_max = 54.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_hq8ov")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_37unr"]
+
+[node name="Ball" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 3
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_pq8xr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
+material_override = SubResource("StandardMaterial3D_pq8xr")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_mq6gc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_larsn")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+material_override = SubResource("StandardMaterial3D_pevux")
+lifetime = 2.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_s566t")
+draw_pass_1 = SubResource("QuadMesh_37unr")

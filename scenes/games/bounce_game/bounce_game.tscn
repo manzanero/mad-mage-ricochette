@@ -1,0 +1,593 @@
+[gd_scene load_steps=32 format=3 uid="uid://chest7h7lwcp1"]
+
+[ext_resource type="Script" uid="uid://c65r2dppkswcv" path="res://scenes/games/bounce_game/bounce_game.gd" id="1_26i0j"]
+[ext_resource type="PackedScene" uid="uid://bpcxf7rbwc8ue" path="res://scenes/games/bounce_game/player/player.tscn" id="1_vn38g"]
+[ext_resource type="Texture2D" uid="uid://dhfofttye8lcu" path="res://resources/textures/stone.jpg" id="2_dgcmn"]
+[ext_resource type="PackedScene" uid="uid://dd0ggc7taiea3" path="res://addons/multi_touchscreenbutton/multi_touch_screen_button.scn" id="3_26i0j"]
+[ext_resource type="Texture2D" uid="uid://bkxtkgolf4ehh" path="res://resources/textures/stone 2.jpg" id="3_f5wh7"]
+[ext_resource type="Texture2D" uid="uid://d1nevk4a3we3x" path="res://resources/textures/wood3.jpg" id="4_yahl5"]
+[ext_resource type="Texture2D" uid="uid://buhy0eb4xdp17" path="res://resources/textures/amancio.png" id="7_l5v1y"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_p3otw"]
+ground_bottom_color = Color(0.142359, 0.254102, 0.206516, 1)
+
+[sub_resource type="Sky" id="Sky_gjjbe"]
+sky_material = SubResource("ProceduralSkyMaterial_p3otw")
+
+[sub_resource type="Environment" id="Environment_mq6gc"]
+background_mode = 2
+sky = SubResource("Sky_gjjbe")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f5wh7"]
+albedo_color = Color(1, 0, 1, 1)
+albedo_texture = ExtResource("2_dgcmn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yahl5"]
+albedo_texture = ExtResource("3_f5wh7")
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f5wh7"]
+size = Vector3(10, 10, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c8ie0"]
+albedo_texture = ExtResource("4_yahl5")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="QuadMesh" id="QuadMesh_2shxl"]
+size = Vector2(100, 100)
+orientation = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5v1y"]
+albedo_texture = ExtResource("3_f5wh7")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_l5v1y"]
+radius = 1.0
+height = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xdkyu"]
+albedo_texture = ExtResource("3_f5wh7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xy26p"]
+albedo_texture = ExtResource("3_f5wh7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_of7du"]
+albedo_texture = ExtResource("3_f5wh7")
+
+[sub_resource type="Gradient" id="Gradient_dmg4t"]
+offsets = PackedFloat32Array(0.513109)
+colors = PackedColorArray(0, 0, 0, 0.117647)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yahl5"]
+gradient = SubResource("Gradient_dmg4t")
+width = 2560
+
+[sub_resource type="Gradient" id="Gradient_yt210"]
+offsets = PackedFloat32Array(0, 0.378277)
+colors = PackedColorArray(0, 0, 0, 0.537255, 0, 0, 0, 0.537255)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_l5v1y"]
+gradient = SubResource("Gradient_yt210")
+width = 2560
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xdkyu"]
+gradient = SubResource("Gradient_dmg4t")
+width = 2560
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xy26p"]
+gradient = SubResource("Gradient_yt210")
+width = 2560
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_of7du"]
+gradient = SubResource("Gradient_dmg4t")
+width = 2560
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_c8ie0"]
+gradient = SubResource("Gradient_yt210")
+width = 2560
+
+[sub_resource type="Animation" id="Animation_xdkyu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_l5v1y"]
+resource_name = "rotate"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xy26p"]
+_data = {
+&"RESET": SubResource("Animation_xdkyu"),
+&"rotate": SubResource("Animation_l5v1y")
+}
+
+[node name="BounceGame" type="Node" node_paths=PackedStringArray("player_1", "player_2", "player_3", "player_4")]
+script = ExtResource("1_26i0j")
+player_1 = NodePath("Players/Player1")
+player_2 = NodePath("Players/Player2")
+player_3 = NodePath("Players/Player3")
+player_4 = NodePath("Players/Player4")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_mq6gc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.19249e-08, 1, 0, -1, 1.19249e-08, 0, 7.6235, 0)
+
+[node name="PlayerCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 29.0311, 0)
+fov = 30.0
+size = 12.976
+
+[node name="Stage" type="Node" parent="."]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Stage"]
+visible = false
+use_collision = true
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Stage/CSGCombiner3D"]
+calculate_tangents = false
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Stage/CSGCombiner3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = SubResource("StandardMaterial3D_f5wh7")
+size = Vector3(10, 1, 10)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Stage/CSGCombiner3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+radius = 1.0
+sides = 16
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Stage/CSGCombiner3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
+radius = 1.0
+sides = 16
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Stage/CSGCombiner3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+radius = 1.0
+sides = 16
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Stage/CSGCombiner3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 5)
+radius = 1.0
+sides = 16
+
+[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="Stage/CSGCombiner3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Stage/CSGCombiner3D/CSGCombiner3D2"]
+transform = Transform3D(0.1, 0, 0, 0, 2, 0, 0, 0, 10, -5, 0, 0)
+visible = false
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Stage/CSGCombiner3D/CSGCombiner3D2"]
+transform = Transform3D(10, 0, 0, 0, 2, 0, 0, 0, 0.1, 0, 0, -5)
+visible = false
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Stage/CSGCombiner3D/CSGCombiner3D2"]
+transform = Transform3D(0.1, 0, 0, 0, 2, 0, 0, 0, 10, 5, 0, 0)
+visible = false
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Stage/CSGCombiner3D/CSGCombiner3D2"]
+transform = Transform3D(10, 0, 0, 0, 2, 0, 0, 0, 0.1, 0, 0, 5)
+visible = false
+
+[node name="SpawnPoint" type="Marker3D" parent="Stage"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+material_override = SubResource("StandardMaterial3D_yahl5")
+mesh = SubResource("BoxMesh_f5wh7")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+material_override = SubResource("StandardMaterial3D_c8ie0")
+mesh = SubResource("QuadMesh_2shxl")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 5)
+material_override = SubResource("StandardMaterial3D_l5v1y")
+mesh = SubResource("CapsuleMesh_l5v1y")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+material_override = SubResource("StandardMaterial3D_xdkyu")
+mesh = SubResource("CapsuleMesh_l5v1y")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
+material_override = SubResource("StandardMaterial3D_xy26p")
+mesh = SubResource("CapsuleMesh_l5v1y")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+material_override = SubResource("StandardMaterial3D_of7du")
+mesh = SubResource("CapsuleMesh_l5v1y")
+
+[node name="Players" type="Node" parent="."]
+
+[node name="Player1" parent="Players" node_paths=PackedStringArray("game", "score_label") instance=ExtResource("1_vn38g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+game = NodePath("../..")
+score_label = NodePath("../../UI/Player1Lifes")
+is_ai = false
+
+[node name="Player2" parent="Players" node_paths=PackedStringArray("game", "score_label") instance=ExtResource("1_vn38g")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -5)
+game = NodePath("../..")
+score_label = NodePath("../../UI/Player2Lifes")
+order = 1
+
+[node name="Player3" parent="Players" node_paths=PackedStringArray("game", "score_label") instance=ExtResource("1_vn38g")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, -5, 0, 0)
+game = NodePath("../..")
+score_label = NodePath("../../UI/Player3Lifes")
+order = 2
+
+[node name="Player4" parent="Players" node_paths=PackedStringArray("game", "score_label") instance=ExtResource("1_vn38g")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 5, 0, 0)
+game = NodePath("../..")
+score_label = NodePath("../../UI/Player4Lifes")
+order = 3
+
+[node name="BallSpawnerTimer" type="Timer" parent="."]
+
+[node name="Balls" type="Node" parent="."]
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="3" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -222.5
+offset_top = 177.575
+offset_right = 232.5
+offset_bottom = 352.8
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="2" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -222.5
+offset_top = 177.575
+offset_right = 232.5
+offset_bottom = 352.8
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="1" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -222.5
+offset_top = 177.575
+offset_right = 232.5
+offset_bottom = 352.8
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -215.0
+offset_top = 145.0
+offset_right = 220.0
+offset_bottom = 327.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "Player %s wins"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player1ButtonLeft" parent="UI" instance=ExtResource("3_26i0j")]
+layout_mode = 1
+offset_left = 169.0
+offset_top = 662.0
+offset_right = -644.0
+offset_bottom = 57.0
+
+[node name="Player1ButtonRight" parent="UI" instance=ExtResource("3_26i0j")]
+layout_mode = 1
+offset_left = 641.0
+offset_top = 662.0
+offset_right = -160.0
+offset_bottom = 56.0
+
+[node name="Player3ButtonLeft" parent="UI" instance=ExtResource("3_26i0j")]
+visible = false
+layout_mode = 1
+offset_left = -13.0
+offset_top = -20.0
+offset_right = -1117.0
+offset_bottom = -389.0
+
+[node name="Player3ButtonRight" parent="UI" instance=ExtResource("3_26i0j")]
+visible = false
+layout_mode = 1
+offset_left = -15.0
+offset_top = 395.0
+offset_right = -1117.0
+offset_bottom = 7.0
+
+[node name="Player2ButtonLeft" parent="UI" instance=ExtResource("3_26i0j")]
+visible = false
+layout_mode = 1
+offset_left = 643.0
+offset_top = -5.0
+offset_right = -158.0
+offset_bottom = -653.0
+
+[node name="Player2ButtonRight" parent="UI" instance=ExtResource("3_26i0j")]
+visible = false
+layout_mode = 1
+offset_left = 170.0
+offset_right = -640.0
+offset_bottom = -652.0
+
+[node name="Player4ButtonLeft" parent="UI" instance=ExtResource("3_26i0j")]
+visible = false
+layout_mode = 1
+offset_left = 1126.0
+offset_top = 391.0
+offset_right = 7.0
+offset_bottom = 13.0
+
+[node name="Player4ButtonRight" parent="UI" instance=ExtResource("3_26i0j")]
+visible = false
+layout_mode = 1
+offset_left = 1127.0
+offset_top = -8.0
+offset_right = 12.0
+offset_bottom = -392.0
+
+[node name="Player1Controls" type="HBoxContainer" parent="UI"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -402.0
+offset_top = -100.0
+offset_right = 402.0
+offset_bottom = 510.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="ButtonLeft" parent="UI/Player1Controls" instance=ExtResource("3_26i0j")]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+focus_mode = 0
+texture_normal = SubResource("GradientTexture1D_yahl5")
+texture_pressed = SubResource("GradientTexture1D_l5v1y")
+stretch_mode = 6
+
+[node name="ButtonRigth" parent="UI/Player1Controls" instance=ExtResource("3_26i0j")]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="Player2Controls" type="HBoxContainer" parent="UI"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -402.0
+offset_top = -528.0
+offset_right = 402.0
+offset_bottom = 374.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="ButtonRigth" parent="UI/Player2Controls" instance=ExtResource("3_26i0j")]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+focus_mode = 0
+action_mode = 0
+texture_normal = SubResource("GradientTexture1D_xdkyu")
+texture_pressed = SubResource("GradientTexture1D_xy26p")
+
+[node name="ButtonLeft" parent="UI/Player2Controls" instance=ExtResource("3_26i0j")]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+action_mode = 0
+
+[node name="Player3Controls" type="VBoxContainer" parent="UI"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -402.0
+offset_right = 200.0
+offset_bottom = 402.0
+grow_vertical = 2
+
+[node name="ButtonLeft" parent="UI/Player3Controls" instance=ExtResource("3_26i0j")]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 2
+focus_mode = 0
+
+[node name="ButtonRigth" parent="UI/Player3Controls" instance=ExtResource("3_26i0j")]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 2
+
+[node name="ButtonRigth2" parent="UI/Player3Controls" instance=ExtResource("3_26i0j")]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 2
+texture_normal = SubResource("GradientTexture1D_of7du")
+texture_pressed = SubResource("GradientTexture1D_c8ie0")
+
+[node name="Player4Controls" type="VBoxContainer" parent="UI"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -402.0
+offset_bottom = 402.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ButtonLeft" parent="UI/Player4Controls" instance=ExtResource("3_26i0j")]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 2
+focus_mode = 0
+
+[node name="ButtonRigth" parent="UI/Player4Controls" instance=ExtResource("3_26i0j")]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 2
+
+[node name="Player1Lifes" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -91.0
+offset_top = -120.0
+offset_right = 92.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 72
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player2Lifes" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 92.0
+offset_top = 121.0
+offset_right = 275.0
+offset_bottom = 241.0
+grow_horizontal = 2
+rotation = 3.14159
+theme_override_font_sizes/font_size = 72
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player3Lifes" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 121.0
+offset_top = -89.0
+offset_right = 304.0
+offset_bottom = 31.0
+grow_vertical = 2
+rotation = 1.5708
+theme_override_font_sizes/font_size = 72
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player4Lifes" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -122.0
+offset_top = 91.0
+offset_right = 61.0
+offset_bottom = 211.0
+grow_horizontal = 0
+grow_vertical = 2
+rotation = 4.71239
+theme_override_font_sizes/font_size = 72
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RetryButton" type="Button" parent="UI"]
+layout_mode = 0
+offset_left = 534.0
+offset_top = 449.0
+offset_right = 758.0
+offset_bottom = 579.0
+theme_override_font_sizes/font_size = 72
+text = "Retry"
+
+[node name="Amancio" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(637, 379)
+scale = Vector2(3.95455, 3.95455)
+texture = ExtResource("7_l5v1y")
+region_enabled = true
+region_rect = Rect2(2.95015, 139.052, 25.3509, 27.1378)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Amancio"]
+libraries = {
+&"": SubResource("AnimationLibrary_xy26p")
+}
+autoplay = "rotate"

@@ -1,0 +1,89 @@
+[gd_scene load_steps=12 format=3 uid="uid://bpcxf7rbwc8ue"]
+
+[ext_resource type="Script" uid="uid://c4tlk1aikpisw" path="res://scenes/games/bounce_game/player/player_body.gd" id="1_j53nq"]
+[ext_resource type="Script" uid="uid://ba4twied8cfgg" path="res://scenes/games/bounce_game/player/player.gd" id="1_r01ni"]
+[ext_resource type="Texture2D" uid="uid://d18kgeo5215tq" path="res://resources/textures/wood4.png" id="3_qvohk"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p3otw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ic305"]
+albedo_texture = ExtResource("3_qvohk")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r01ni"]
+top_radius = 0.25
+bottom_radius = 0.25
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gjjbe"]
+resource_local_to_scene = true
+radius = 0.25
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r01ni"]
+resource_local_to_scene = true
+size = Vector3(12, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qvohk"]
+albedo_texture = ExtResource("3_qvohk")
+uv1_scale = Vector3(1, 5, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ic305"]
+top_radius = 0.25
+bottom_radius = 0.25
+height = 10.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4khcq"]
+size = Vector3(1, 10, 0.25)
+
+[node name="Player" type="Node3D"]
+script = ExtResource("1_r01ni")
+
+[node name="PlayerBody" type="CharacterBody3D" parent="." node_paths=PackedStringArray("player")]
+collision_layer = 2
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+motion_mode = 1
+script = ExtResource("1_j53nq")
+player = NodePath("..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerBody"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_p3otw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="PlayerBody"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0.25, 0)
+material_override = SubResource("StandardMaterial3D_ic305")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_r01ni")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBody"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("CapsuleShape3D_gjjbe")
+
+[node name="PlayerCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.692685, 0.721241, 0, -0.721241, 0.692685, 0, 16.0342, 11.3088)
+fov = 30.0
+
+[node name="DeathZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeathZone"]
+shape = SubResource("BoxShape3D_r01ni")
+
+[node name="DeathBarrier" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0, 0.25, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_qvohk")
+mesh = SubResource("CylinderMesh_ic305")
+
+[node name="Area3D" type="RigidBody3D" parent="DeathBarrier"]
+collision_layer = 2
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeathBarrier/Area3D"]
+shape = SubResource("BoxShape3D_4khcq")
